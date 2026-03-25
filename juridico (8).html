@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gregório Cruz Advocacia — Sistema Jurídico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--surface:#fff;--surface2:#f0f2f5;--border:#dde1e8;--border2:#c8cdd8;
+  --gold:#b8922a;--gold2:#d4a93a;--navy:#1a3057;--navy2:#224070;
+  --text:#1a2636;--text2:#5a6778;--text3:#99a5b5;
+  --green:#1e8a5e;--red:#c0392b;--orange:#c96a1a;--purple:#6a45a0;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+
+/* TOPBAR */
+.topbar{background:var(--navy);border-bottom:1px solid var(--navy2);padding:0 28px;display:flex;align-items:center;height:64px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Playfair Display',serif;font-size:1.22rem;color:#fff;letter-spacing:0.03em;margin-right:36px;white-space:nowrap;line-height:1.15;flex-shrink:0;}
+.logo .lg{color:var(--gold2);font-size:0.7rem;display:block;font-family:'DM Sans',sans-serif;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;}
+.logo .ls{color:rgba(255,255,255,0.4);font-size:0.58rem;display:block;font-family:'DM Sans',sans-serif;letter-spacing:0.12em;text-transform:uppercase;margin-top:1px;}
+.nav-tabs{display:flex;gap:2px;flex:1;}
+.nav-tab{padding:8px 14px;border-radius:7px;cursor:pointer;font-size:0.81rem;font-weight:500;color:rgba(255,255,255,0.62);transition:all 0.2s;display:flex;align-items:center;gap:6px;border:none;background:none;font-family:inherit;}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,0.10);}
+.nav-tab.active{color:var(--gold2);background:rgba(184,146,42,0.18);}
+
+/* MAIN */
+.main{flex:1;padding:26px;max-width:1440px;width:100%;margin:0 auto;}
+.section{display:none;animation:fadeIn 0.2s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:13px;margin-bottom:22px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px 19px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--navy));}
+.stat-label{font-size:0.7rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:7px;}
+.stat-value{font-size:1.8rem;font-weight:700;color:var(--text);line-height:1;}
+.stat-sub{font-size:0.74rem;color:var(--text2);margin-top:4px;}
+.stat-icon{position:absolute;top:13px;right:13px;font-size:1.3rem;opacity:0.16;}
+
+/* PANEL */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:18px;}
+.panel-header{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-size:0.75rem;font-weight:700;color:var(--text2);letter-spacing:0.08em;text-transform:uppercase;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:880px){.dash-grid{grid-template-columns:1fr;}}
+
+/* LIST ITEMS */
+.list-item{padding:11px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;transition:background 0.15s;cursor:pointer;}
+.list-item:last-child{border-bottom:none;}
+.list-item:hover{background:var(--surface2);}
+.li-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.li-info{flex:1;min-width:0;}
+.li-title{font-size:0.84rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-sub{font-size:0.74rem;color:var(--text2);margin-top:1px;}
+.li-right{text-align:right;flex-shrink:0;}
+.li-value{font-size:0.84rem;font-weight:700;color:var(--green);}
+.li-date{font-size:0.71rem;color:var(--text3);margin-top:1px;}
+
+/* CHIPS */
+.chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:0.69rem;font-weight:700;border:1px solid transparent;white-space:nowrap;}
+.chip.ativo{background:rgba(30,138,94,0.10);border-color:rgba(30,138,94,0.3);color:var(--green);}
+.chip.arquivado{background:rgba(153,165,181,0.14);border-color:var(--border);color:var(--text3);}
+.chip.pendente{background:rgba(201,106,26,0.10);border-color:rgba(201,106,26,0.3);color:var(--orange);}
+.chip.urgente{background:rgba(192,57,43,0.10);border-color:rgba(192,57,43,0.3);color:var(--red);}
+.chip.pago{background:rgba(30,138,94,0.10);border-color:rgba(30,138,94,0.3);color:var(--green);}
+.chip.receber{background:rgba(184,146,42,0.12);border-color:rgba(184,146,42,0.3);color:var(--gold);}
+.chip.vencido{background:rgba(192,57,43,0.10);border-color:rgba(192,57,43,0.3);color:var(--red);}
+.chip.concluido{background:rgba(30,138,94,0.10);border-color:rgba(30,138,94,0.3);color:var(--green);}
+.chip.em-dia{background:rgba(30,138,94,0.10);border-color:rgba(30,138,94,0.3);color:var(--green);}
+.chip.expirando{background:rgba(201,106,26,0.10);border-color:rgba(201,106,26,0.3);color:var(--orange);}
+.chip.expirado{background:rgba(192,57,43,0.10);border-color:rgba(192,57,43,0.3);color:var(--red);}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:9px;margin-bottom:18px;flex-wrap:wrap;}
+.toolbar h2{font-family:'Playfair Display',serif;font-size:1.35rem;flex:1;}
+.search-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 13px;color:var(--text);font-family:inherit;font-size:0.82rem;width:210px;outline:none;transition:border-color 0.2s;}
+.search-box:focus{border-color:var(--navy);}
+.search-box::placeholder{color:var(--text3);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 17px;border-radius:8px;font-family:inherit;font-size:0.82rem;font-weight:600;cursor:pointer;border:none;transition:all 0.2s;white-space:nowrap;}
+.btn-navy{background:var(--navy);color:#fff;}.btn-navy:hover{background:var(--navy2);}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text2);}.btn-ghost:hover{border-color:var(--border2);color:var(--text);}
+.btn-danger{background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.25);color:var(--red);}.btn-danger:hover{background:rgba(192,57,43,0.15);}
+.btn-success{background:rgba(30,138,94,0.10);border:1px solid rgba(30,138,94,0.3);color:var(--green);}.btn-success:hover{background:rgba(30,138,94,0.18);}
+.btn-sm{padding:5px 12px;font-size:0.76rem;}
+.btn-xs{padding:3px 9px;font-size:0.71rem;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:0.84rem;}
+thead th{padding:10px 15px;text-align:left;font-size:0.69rem;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--surface2);}
+td{padding:11px 15px;vertical-align:middle;}
+td.mono{font-family:'DM Mono',monospace;font-size:0.79rem;color:var(--text2);}
+.actions{display:flex;gap:5px;flex-wrap:wrap;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(26,48,87,0.35);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;box-shadow:0 8px 40px rgba(26,48,87,0.18);transform:translateY(14px) scale(0.97);transition:transform 0.25s;}
+.overlay.open .modal{transform:none;}
+.modal-header{padding:19px 23px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.12rem;}
+.modal-close{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text2);cursor:pointer;width:29px;height:29px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.2s;}
+.modal-close:hover{color:var(--text);}
+.modal-body{padding:19px 23px;}
+.modal-footer{padding:13px 23px;border-top:1px solid var(--border);display:flex;gap:9px;justify-content:flex-end;}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.span2{grid-column:span 2;}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr;}.form-group.span2{grid-column:span 1;}}
+label{font-size:0.71rem;font-weight:700;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;}
+input,select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--text);font-family:inherit;font-size:0.845rem;outline:none;transition:border-color 0.2s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);}
+select option{background:#fff;}
+textarea{resize:vertical;min-height:70px;}
+
+/* EMPTY */
+.empty{padding:44px 20px;text-align:center;color:var(--text3);}
+.empty-icon{font-size:2rem;margin-bottom:9px;opacity:0.42;}
+.empty p{font-size:0.84rem;}
+
+/* ALERT */
+.alert-bar{background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.22);border-radius:var(--radius);padding:10px 15px;margin-bottom:16px;display:flex;align-items:center;gap:9px;font-size:0.83rem;}
+
+/* PROCESSO DETALHE */
+.proc-header-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.proc-num{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--text2);margin-bottom:4px;}
+.proc-nome{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:6px;}
+.proc-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px;}
+.proc-meta-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;}
+.proc-meta-label{font-size:0.67rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.proc-meta-value{font-size:0.88rem;font-weight:600;}
+
+/* ABAS PROCESSO */
+.proc-tabs{display:flex;gap:2px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;}
+.proc-tab{padding:8px 15px;font-size:0.81rem;font-weight:600;color:var(--text2);cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;white-space:nowrap;}
+.proc-tab:hover{color:var(--navy);}
+.proc-tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.proc-tab-content{display:none;}
+.proc-tab-content.active{display:block;animation:fadeIn 0.2s;}
+
+/* AGENDA */
+.agenda-list{display:flex;flex-direction:column;gap:9px;}
+.agenda-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;display:flex;gap:13px;align-items:flex-start;transition:border-color 0.2s;}
+.agenda-card:hover{border-color:var(--navy);}
+.agenda-date{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:center;flex-shrink:0;min-width:50px;}
+.agenda-day{font-size:1.25rem;font-weight:700;line-height:1;color:var(--navy);}
+.agenda-month{font-size:0.63rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.07em;}
+.agenda-info{flex:1;}
+.agenda-title{font-size:0.87rem;font-weight:600;margin-bottom:4px;}
+.agenda-meta{font-size:0.74rem;color:var(--text2);display:flex;gap:9px;flex-wrap:wrap;}
+.type-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px;}
+
+/* HON */
+.hon-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px;}
+@media(max-width:660px){.hon-summary{grid-template-columns:1fr;}}
+.hon-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;position:relative;overflow:hidden;}
+.hon-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--navy));}
+.hon-card-label{font-size:0.69rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.hon-card-value{font-size:1.45rem;font-weight:700;}
+.hon-card-value.green{color:var(--green);}
+.hon-card-value.red{color:var(--red);}
+.hon-card-value.gold{color:var(--gold);}
+
+/* PRAZO DOT */
+.pz-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* AUTOCOMPLETE */
+.ac-wrap{position:relative;flex:1;}
+.ac-dropdown{display:none;position:absolute;top:calc(100% + 3px);left:0;right:0;background:#fff;border:1px solid var(--border2);border-radius:8px;box-shadow:0 6px 24px rgba(26,48,87,0.13);z-index:500;max-height:200px;overflow-y:auto;}
+.ac-item{padding:10px 14px;cursor:pointer;font-size:0.84rem;border-bottom:1px solid var(--border);}
+.ac-item:last-child{border-bottom:none;}
+.ac-item:hover{background:var(--surface2);}
+.ac-item strong{display:block;}
+.ac-item small{color:var(--text2);font-size:0.73rem;}
+.ac-selected{margin-top:6px;background:rgba(26,48,87,0.06);border:1px solid var(--border);border-radius:7px;padding:7px 11px;font-size:0.82rem;display:none;align-items:center;justify-content:space-between;}
+.ac-clear{background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.8rem;padding:0;}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--surface2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="lg">Gregório Cruz</span>
+    Advocacia
+    <span class="ls">Sistema de Gestão Jurídica</span>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('dashboard',this)">⊞ Painel</button>
+    <button class="nav-tab" onclick="showSection('clientes',this)">👤 Clientes</button>
+    <button class="nav-tab" onclick="showSection('processos',this);fecharDetalhe()">⚖️ Processos</button>
+    <button class="nav-tab" onclick="showSection('honorarios',this)">💰 Honorários</button>
+    <button class="nav-tab" onclick="showSection('agenda',this)">📅 Agenda</button>
+    <button class="nav-tab" onclick="showSection('prazos',this)">⏱️ Prazos</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+  <div style="margin-bottom:18px">
+    <h1 style="font-family:'Playfair Display',serif;font-size:1.65rem;margin-bottom:3px">Bem-vindo, Dr. Matheus Gregório Cruz ⚖️</h1>
+    <p id="dash-date" style="color:var(--text2);font-size:0.84rem"></p>
+  </div>
+  <div id="urgent-alert" style="display:none" class="alert-bar">🚨 <span id="urgent-text"></span></div>
+  <div class="stats-grid">
+    <div class="stat-card" style="--accent:var(--navy)"><div class="stat-label">Clientes</div><div class="stat-value" id="s-clientes">0</div><div class="stat-sub">cadastrados</div><div class="stat-icon">👤</div></div>
+    <div class="stat-card" style="--accent:var(--purple)"><div class="stat-label">Processos Ativos</div><div class="stat-value" id="s-processos">0</div><div class="stat-sub">em andamento</div><div class="stat-icon">⚖️</div></div>
+    <div class="stat-card" style="--accent:var(--gold)"><div class="stat-label">A Receber</div><div class="stat-value" id="s-receber">R$&nbsp;0</div><div class="stat-sub">honorários pendentes</div><div class="stat-icon">💰</div></div>
+    <div class="stat-card" style="--accent:var(--red)"><div class="stat-label">Prazos (7 dias)</div><div class="stat-value" id="s-prazos">0</div><div class="stat-sub">atenção necessária</div><div class="stat-icon">⏱️</div></div>
+    <div class="stat-card" style="--accent:var(--orange)"><div class="stat-label">Audiências (30 dias)</div><div class="stat-value" id="s-audiencias">0</div><div class="stat-sub">próximas</div><div class="stat-icon">🎤</div></div>
+    <div class="stat-card" style="--accent:var(--green)"><div class="stat-label">Recebido (mês)</div><div class="stat-value" id="s-recebido">R$&nbsp;0</div><div class="stat-sub">honorários pagos</div><div class="stat-icon">✅</div></div>
+  </div>
+  <div class="dash-grid">
+    <div class="panel"><div class="panel-header"><span class="panel-title">⏱️ Próximos Prazos</span></div><div id="dash-prazos-list"><div class="empty"><div class="empty-icon">📋</div><p>Nenhum prazo</p></div></div></div>
+    <div class="panel"><div class="panel-header"><span class="panel-title">📅 Próximas Audiências</span></div><div id="dash-audiencias-list"><div class="empty"><div class="empty-icon">🎤</div><p>Nenhuma audiência</p></div></div></div>
+    <div class="panel"><div class="panel-header"><span class="panel-title">💰 Honorários em Aberto</span></div><div id="dash-hon-list"><div class="empty"><div class="empty-icon">💰</div><p>Nenhum pendente</p></div></div></div>
+    <div class="panel"><div class="panel-header"><span class="panel-title">⚖️ Processos Ativos</span></div><div id="dash-proc-list"><div class="empty"><div class="empty-icon">⚖️</div><p>Nenhum processo</p></div></div></div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes" class="section">
+  <div class="toolbar"><h2>Clientes</h2><input class="search-box" type="text" placeholder="🔍 Buscar..." oninput="filterClientes(this.value)"><button class="btn btn-navy" onclick="openModal('modal-cliente')">+ Novo Cliente</button></div>
+  <div class="panel"><div class="table-wrap"><table>
+    <thead><tr><th>Nome</th><th>CPF / CNPJ</th><th>Telefone</th><th>E-mail</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody id="tb-clientes"><tr><td colspan="7"><div class="empty"><div class="empty-icon">👤</div><p>Nenhum cliente</p></div></td></tr></tbody>
+  </table></div></div>
+</section>
+
+<!-- PROCESSOS -->
+<section id="processos" class="section">
+  <div id="proc-list-view">
+    <div class="toolbar"><h2>Processos</h2><input class="search-box" type="text" placeholder="🔍 Buscar..." oninput="filterProcessos(this.value)"><button class="btn btn-navy" onclick="openModal('modal-processo')">+ Novo Processo</button></div>
+    <div class="panel"><div class="table-wrap"><table>
+      <thead><tr><th>Nº do Processo</th><th>Cliente</th><th>Comarca</th><th>Vara / Fórum</th><th>Área</th><th>Fase</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="tb-processos"><tr><td colspan="8"><div class="empty"><div class="empty-icon">⚖️</div><p>Nenhum processo</p></div></td></tr></tbody>
+    </table></div></div>
+  </div>
+  <div id="proc-detail-view" style="display:none">
+    <div style="margin-bottom:16px"><button class="btn btn-ghost btn-sm" onclick="fecharDetalhe()">← Voltar à lista</button></div>
+    <div class="proc-header-card">
+      <div>
+        <div class="proc-num" id="det-num"></div>
+        <div class="proc-nome" id="det-cliente"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px" id="det-chips"></div>
+      </div>
+      <div style="display:flex;gap:7px"><button class="btn btn-ghost btn-sm" id="det-edit-btn">✏️ Editar</button><button class="btn btn-danger btn-sm" id="det-del-btn">🗑️ Excluir</button></div>
+    </div>
+    <div class="proc-meta-grid" id="det-meta"></div>
+    <div class="proc-tabs">
+      <button class="proc-tab active" onclick="showPTab('pt-resumo',this)">📋 Resumo</button>
+      <button class="proc-tab" onclick="showPTab('pt-prazos',this)">⏱️ Prazos</button>
+      <button class="proc-tab" onclick="showPTab('pt-audiencias',this)">🎤 Audiências</button>
+      <button class="proc-tab" onclick="showPTab('pt-comp',this)">📌 Compromissos</button>
+      <button class="proc-tab" onclick="showPTab('pt-hon',this)">💰 Honorários</button>
+    </div>
+    <div id="pt-resumo" class="proc-tab-content active">
+      <div class="panel">
+        <div style="padding:16px 19px;border-bottom:1px solid var(--border)"><p style="font-size:0.69rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text2);margin-bottom:7px">Objeto / Resumo da Ação</p><p id="det-resumo" style="font-size:0.88rem;line-height:1.65"></p></div>
+        <div style="padding:16px 19px"><p style="font-size:0.69rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text2);margin-bottom:7px">Andamentos / Observações</p><p id="det-obs" style="font-size:0.88rem;line-height:1.65"></p></div>
+      </div>
+    </div>
+    <div id="pt-prazos" class="proc-tab-content">
+      <div class="toolbar" style="margin-bottom:13px"><h2 style="font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:700">Prazos vinculados</h2><button class="btn btn-navy btn-sm" onclick="novoVinc('prazo')">+ Novo Prazo</button></div>
+      <div class="panel"><div class="table-wrap"><table>
+        <thead><tr><th></th><th>O que fazer</th><th>Tipo</th><th>Vencimento</th><th>Hora</th><th>Dias Restantes</th><th>Prioridade</th><th>Situação</th><th>Ações</th></tr></thead>
+        <tbody id="det-prazos-tb"></tbody>
+      </table></div></div>
+    </div>
+    <div id="pt-audiencias" class="proc-tab-content">
+      <div class="toolbar" style="margin-bottom:13px"><h2 style="font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:700">Audiências vinculadas</h2><button class="btn btn-navy btn-sm" onclick="novoVinc('audiencia')">+ Nova Audiência</button></div>
+      <div class="agenda-list" id="det-ag-list"></div>
+    </div>
+    <div id="pt-comp" class="proc-tab-content">
+      <div class="toolbar" style="margin-bottom:13px"><h2 style="font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:700">Compromissos vinculados</h2><button class="btn btn-navy btn-sm" onclick="novoVinc('compromisso')">+ Novo Compromisso</button></div>
+      <div class="panel"><div class="table-wrap"><table>
+        <thead><tr><th>Descrição</th><th>Data</th><th>Hora</th><th>Local</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="det-comp-tb"></tbody>
+      </table></div></div>
+    </div>
+    <div id="pt-hon" class="proc-tab-content">
+      <div class="toolbar" style="margin-bottom:13px"><h2 style="font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:700">Honorários vinculados</h2><button class="btn btn-navy btn-sm" onclick="novoVinc('honorario')">+ Novo Honorário</button></div>
+      <div class="panel"><div class="table-wrap"><table>
+        <thead><tr><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="det-hon-tb"></tbody>
+      </table></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONORÁRIOS -->
+<section id="honorarios" class="section">
+  <div class="toolbar"><h2>Honorários</h2><button class="btn btn-navy" onclick="openModal('modal-honrario')">+ Lançar Honorário</button></div>
+  <div class="hon-summary">
+    <div class="hon-card" style="--accent:var(--gold)"><div class="hon-card-label">Total a Receber</div><div class="hon-card-value gold" id="hon-total-receber">R$ 0,00</div></div>
+    <div class="hon-card" style="--accent:var(--green)"><div class="hon-card-label">Total Recebido</div><div class="hon-card-value green" id="hon-total-pago">R$ 0,00</div></div>
+    <div class="hon-card" style="--accent:var(--red)"><div class="hon-card-label">Total Vencido</div><div class="hon-card-value red" id="hon-total-vencido">R$ 0,00</div></div>
+  </div>
+  <div class="panel"><div class="table-wrap"><table>
+    <thead><tr><th>Descrição</th><th>Cliente / Processo</th><th>Valor</th><th>Vencimento</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody id="tb-honorarios"><tr><td colspan="7"><div class="empty"><div class="empty-icon">💰</div><p>Nenhum honorário</p></div></td></tr></tbody>
+  </table></div></div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" class="section">
+  <div class="toolbar"><h2>Agenda</h2><button class="btn btn-navy" onclick="openModal('modal-agenda')">+ Novo Evento</button></div>
+  <div class="agenda-list" id="agenda-list"><div class="empty"><div class="empty-icon">📅</div><p>Nenhum evento</p></div></div>
+</section>
+
+<!-- PRAZOS -->
+<section id="prazos" class="section">
+  <div class="toolbar"><h2>Prazos &amp; Diligências</h2><button class="btn btn-navy" onclick="openModal('modal-prazo')">+ Novo Prazo</button></div>
+  <div style="display:flex;gap:14px;margin-bottom:13px;font-size:0.77rem;color:var(--text2);flex-wrap:wrap">
+    <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:middle"></span>Em dia</span>
+    <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:4px;vertical-align:middle"></span>Expirando (≤7 dias)</span>
+    <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:4px;vertical-align:middle"></span>Expirado</span>
+    <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--text3);margin-right:4px;vertical-align:middle"></span>Concluído</span>
+  </div>
+  <div class="panel"><div class="table-wrap"><table>
+    <thead><tr><th></th><th>O que fazer</th><th>Processo / Cliente</th><th>Tipo</th><th>Vencimento</th><th>Hora</th><th>Dias Rest.</th><th>Prioridade</th><th>Situação</th><th>Ações</th></tr></thead>
+    <tbody id="tb-prazos"><tr><td colspan="10"><div class="empty"><div class="empty-icon">⏱️</div><p>Nenhum prazo</p></div></td></tr></tbody>
+  </table></div></div>
+</section>
+
+</main>
+
+<!-- ══════ MODAIS ══════ -->
+
+<!-- CLIENTE -->
+<div class="overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">👤 <span id="t-cliente">Novo Cliente</span></div><button class="modal-close" onclick="closeModal('modal-cliente')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>Nome *</label><input id="cl-nome" type="text"></div>
+      <div class="form-group"><label>Tipo</label><select id="cl-tipo"><option>Pessoa Física</option><option>Pessoa Jurídica</option></select></div>
+      <div class="form-group"><label>CPF / CNPJ</label><input id="cl-doc" type="text"></div>
+      <div class="form-group"><label>RG</label><input id="cl-rg" type="text"></div>
+      <div class="form-group"><label>Nascimento</label><input id="cl-nasc" type="date"></div>
+      <div class="form-group"><label>Telefone / WhatsApp</label><input id="cl-tel" type="text"></div>
+      <div class="form-group"><label>E-mail</label><input id="cl-email" type="email"></div>
+      <div class="form-group span2"><label>Endereço</label><input id="cl-end" type="text"></div>
+      <div class="form-group"><label>Profissão</label><input id="cl-prof" type="text"></div>
+      <div class="form-group"><label>Status</label><select id="cl-status"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select></div>
+      <div class="form-group span2"><label>Observações</label><textarea id="cl-obs"></textarea></div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-cliente')">Cancelar</button><button class="btn btn-navy" onclick="salvarCliente()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- PROCESSO -->
+<div class="overlay" id="modal-processo">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">⚖️ <span id="t-processo">Novo Processo</span></div><button class="modal-close" onclick="closeModal('modal-processo')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+
+      <div class="form-group span2"><label>Número do Processo (CNJ)</label><input id="pr-num" type="text" placeholder="0000000-00.0000.0.00.0000"></div>
+
+      <!-- CLIENTE COM AUTOCOMPLETE -->
+      <div class="form-group span2">
+        <label>Cliente *</label>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div class="ac-wrap">
+            <input id="pr-cliente-search" type="text" placeholder="Digite o nome para buscar..." autocomplete="off"
+              oninput="acFiltrar()" onfocus="acFiltrar()" onblur="setTimeout(acFechar,200)">
+            <input type="hidden" id="pr-cliente-idx" value="">
+            <div id="pr-ac-dropdown" class="ac-dropdown"></div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex-shrink:0;height:38px;margin-top:0" onclick="abrirCadRapido()">+ Novo</button>
+        </div>
+        <div id="pr-cliente-sel" class="ac-selected">
+          <span>✅ <strong id="pr-cliente-nome"></strong></span>
+          <button type="button" class="ac-clear" onclick="acLimpar()">✕ Trocar</button>
+        </div>
+      </div>
+
+      <div class="form-group"><label>Parte Contrária / Adverso</label><input id="pr-contra" type="text"></div>
+      <div class="form-group"><label>Comarca</label><input id="pr-comarca" type="text" placeholder="Ex: Salvador"></div>
+      <div class="form-group"><label>Vara / Fórum</label><input id="pr-vara" type="text" placeholder="Ex: JEF, 8ª VSJE do Consumidor"></div>
+      <div class="form-group"><label>Área do Direito</label>
+        <select id="pr-area"><option>Cível</option><option>Criminal</option><option>Trabalhista</option><option>Previdenciário</option><option>Família</option><option>Empresarial</option><option>Tributário</option><option>Administrativo</option><option>Consumidor</option><option>Imobiliário</option><option>Outro</option></select>
+      </div>
+      <div class="form-group"><label>Fase Processual</label>
+        <select id="pr-fase"><option>Conhecimento</option><option>Recursal</option><option>Execução</option></select>
+      </div>
+      <div class="form-group"><label>Valor da Causa</label>
+        <input id="pr-valor" type="text" placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
+      </div>
+      <div class="form-group"><label>Data de Distribuição</label><input id="pr-data" type="date"></div>
+      <div class="form-group"><label>Indicação de</label><input id="pr-indicacao" type="text"></div>
+      <div class="form-group"><label>Status</label><select id="pr-status"><option value="Ativo">Ativo</option><option value="Arquivado">Arquivado</option></select></div>
+      <div class="form-group span2"><label>Resumo / Objeto da Ação</label><textarea id="pr-resumo"></textarea></div>
+      <div class="form-group span2"><label>Andamentos / Observações</label><textarea id="pr-obs"></textarea></div>
+
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-processo')">Cancelar</button><button class="btn btn-navy" onclick="salvarProcesso()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- CADASTRO RÁPIDO CLIENTE -->
+<div class="overlay" id="modal-cad-rapido" style="z-index:300">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">👤 Cadastro Rápido de Cliente</div><button class="modal-close" onclick="closeModal('modal-cad-rapido')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>Nome Completo *</label><input id="cr-nome" type="text"></div>
+      <div class="form-group"><label>Tipo</label><select id="cr-tipo"><option>Pessoa Física</option><option>Pessoa Jurídica</option></select></div>
+      <div class="form-group"><label>CPF / CNPJ</label><input id="cr-doc" type="text"></div>
+      <div class="form-group"><label>Telefone</label><input id="cr-tel" type="text"></div>
+      <div class="form-group"><label>E-mail</label><input id="cr-email" type="email"></div>
+      <div class="form-group span2" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:0.78rem;color:var(--text2)">
+        💡 Demais dados podem ser completados depois na aba <strong>Clientes</strong>.
+      </div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-cad-rapido')">Cancelar</button><button class="btn btn-navy" onclick="salvarCadRapido()">💾 Cadastrar e Selecionar</button></div>
+  </div>
+</div>
+
+<!-- HONORÁRIO -->
+<div class="overlay" id="modal-honrario">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">💰 <span id="t-hon">Lançar Honorário</span></div><button class="modal-close" onclick="closeModal('modal-honrario')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>Descrição *</label><input id="hon-desc" type="text"></div>
+      <div class="form-group"><label>Cliente</label><select id="hon-cliente"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Processo (opcional)</label><select id="hon-processo"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Valor *</label><input id="hon-valor" type="text" placeholder="R$ 0,00" oninput="mascaraMoeda(this)"></div>
+      <div class="form-group"><label>Vencimento</label><input id="hon-venc" type="date"></div>
+      <div class="form-group"><label>Data de Pagamento</label><input id="hon-pgto" type="date"></div>
+      <div class="form-group"><label>Status</label><select id="hon-status"><option value="A Receber">A Receber</option><option value="Pago">Pago</option><option value="Vencido">Vencido</option></select></div>
+      <div class="form-group span2"><label>Observações</label><textarea id="hon-obs"></textarea></div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-honrario')">Cancelar</button><button class="btn btn-navy" onclick="salvarHonorario()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<div class="overlay" id="modal-agenda">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📅 <span id="t-agenda">Novo Evento</span></div><button class="modal-close" onclick="closeModal('modal-agenda')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>Título / Descrição *</label><input id="ag-titulo" type="text"></div>
+      <div class="form-group"><label>Tipo</label><select id="ag-tipo"><option>Audiência</option><option>Diligência</option><option>Reunião com Cliente</option><option>Protocolo</option><option>Perícia</option><option>Outro</option></select></div>
+      <div class="form-group"><label>Cliente</label><select id="ag-cliente"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Processo</label><select id="ag-processo"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Data *</label><input id="ag-data" type="date"></div>
+      <div class="form-group"><label>Horário</label><input id="ag-hora" type="time"></div>
+      <div class="form-group span2"><label>Local / Sala</label><input id="ag-local" type="text"></div>
+      <div class="form-group span2"><label>Observações</label><textarea id="ag-obs"></textarea></div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-agenda')">Cancelar</button><button class="btn btn-navy" onclick="salvarAgenda()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- PRAZO -->
+<div class="overlay" id="modal-prazo">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">⏱️ <span id="t-prazo">Novo Prazo</span></div><button class="modal-close" onclick="closeModal('modal-prazo')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>O que precisa ser feito? *</label><input id="pz-desc" type="text" placeholder="Ex: Protocolar contestação, Peticionar, Interpor recurso..."></div>
+      <div class="form-group"><label>Tipo</label><select id="pz-tipo"><option>Processual</option><option>Recursal</option><option>Administrativo</option><option>Diligência</option><option>Contratual</option><option>Outro</option></select></div>
+      <div class="form-group"><label>Prioridade</label><select id="pz-prioridade"><option value="Normal">Normal</option><option value="Urgente">Urgente</option></select></div>
+      <div class="form-group"><label>Cliente</label><select id="pz-cliente"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Processo</label><select id="pz-processo"><option value="">— selecione —</option></select></div>
+      <div class="form-group"><label>Data do Prazo *</label><input id="pz-data" type="date"></div>
+      <div class="form-group"><label>Hora limite</label><input id="pz-hora" type="time"></div>
+      <div class="form-group"><label>Status</label><select id="pz-status"><option value="Pendente">Pendente</option><option value="Concluído">Concluído</option></select></div>
+      <div class="form-group span2"><label>Observações</label><textarea id="pz-obs"></textarea></div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-prazo')">Cancelar</button><button class="btn btn-navy" onclick="salvarPrazo()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<!-- COMPROMISSO -->
+<div class="overlay" id="modal-compromisso">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📌 Novo Compromisso</div><button class="modal-close" onclick="closeModal('modal-compromisso')">✕</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group span2"><label>Descrição *</label><input id="comp-desc" type="text"></div>
+      <div class="form-group"><label>Data *</label><input id="comp-data" type="date"></div>
+      <div class="form-group"><label>Horário</label><input id="comp-hora" type="time"></div>
+      <div class="form-group span2"><label>Local</label><input id="comp-local" type="text"></div>
+      <div class="form-group"><label>Status</label><select id="comp-status"><option value="Pendente">Pendente</option><option value="Concluído">Concluído</option></select></div>
+      <div class="form-group span2"><label>Observações</label><textarea id="comp-obs"></textarea></div>
+    </div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-compromisso')">Cancelar</button><button class="btn btn-navy" onclick="salvarCompromisso()">💾 Salvar</button></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// DATABASE
+// ════════════════════════════════════════════
+var DB = {
+  get: function(k) { return JSON.parse(localStorage.getItem('gc3_' + k) || '[]'); },
+  set: function(k, v) { localStorage.setItem('gc3_' + k, JSON.stringify(v)); }
+};
+
+// estado global
+var editIdx = { clientes: -1, processos: -1, honorarios: -1, agenda: -1, prazos: -1, compromissos: -1 };
+var curProc = -1;
+
+// cores por área e tipo
+var AREA_COLORS = { 'Cível': '#1a3057', 'Criminal': '#c0392b', 'Trabalhista': '#c96a1a', 'Previdenciário': '#6a45a0', 'Família': '#b8922a', 'Empresarial': '#1e8a5e', 'Consumidor': '#0e7fa0' };
+var TIPO_COLORS = { 'Audiência': '#c96a1a', 'Diligência': '#1a3057', 'Reunião com Cliente': '#1e8a5e', 'Protocolo': '#6a45a0', 'Perícia': '#c0392b', 'Outro': '#99a5b5' };
+
+// ════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════
+function fmt(v) { return 'R$ ' + parseFloat(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmtD(d) { if (!d) return '—'; var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function tod() { return new Date().toISOString().split('T')[0]; }
+function diffDays(d) { var t = new Date(); t.setHours(0,0,0,0); return Math.round((new Date(d + 'T00:00:00') - t) / 86400000); }
+
+// Máscara de moeda brasileira — aplica ao digitar
+function mascaraMoeda(el) {
+  var digits = el.value.replace(/\D/g, '');
+  mascaraMoedaVal(el, parseInt(digits || '0', 10));
+}
+// Aplica máscara dado valor em centavos
+function mascaraMoedaVal(el, centavos) {
+  if (!centavos && centavos !== 0) { el.value = ''; return; }
+  var v = (centavos / 100).toFixed(2);
+  el.value = 'R$ ' + parseFloat(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Extrai número do campo moeda para salvar
+function extrairValor(str) {
+  if (!str) return 0;
+  return parseFloat(str.replace('R$', '').replace(/\./g, '').replace(',', '.').trim()) || 0;
+}
+
+// set/clear form helpers
+function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = (v !== undefined && v !== null) ? v : ''; }
+function clrFields(ids) { ids.forEach(function(id) { setVal(id, ''); }); }
+
+// ════════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  // Sempre fecha detalhe ao navegar
+  fecharDetalhe();
+  refreshAll();
+}
+
+// ════════════════════════════════════════════
+// MODAIS
+// ════════════════════════════════════════════
+function openModal(id) {
+  populateSel();
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  Object.keys(editIdx).forEach(function(k) { editIdx[k] = -1; });
+}
+document.querySelectorAll('.overlay').forEach(function(o) {
+  o.addEventListener('click', function(e) { if (e.target === this) closeModal(this.id); });
+});
+
+function populateSel() {
+  var cl = DB.get('clientes'), pr = DB.get('processos');
+  ['hon-cliente', 'ag-cliente', 'pz-cliente'].forEach(function(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var cur = el.value; el.innerHTML = '<option value="">— selecione —</option>';
+    cl.forEach(function(x, i) { el.appendChild(new Option(x.nome, i)); });
+    el.value = cur;
+  });
+  ['hon-processo', 'ag-processo', 'pz-processo'].forEach(function(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var cur = el.value; el.innerHTML = '<option value="">— selecione —</option>';
+    pr.forEach(function(x, i) { el.appendChild(new Option((x.num || 'S/N') + ' — ' + (x.clienteNome || ''), i)); });
+    el.value = cur;
+  });
+}
+
+function showPTab(id, btn) {
+  document.querySelectorAll('.proc-tab-content').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.proc-tab').forEach(function(t) { t.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// ════════════════════════════════════════════
+// AUTOCOMPLETE CLIENTE (no modal processo)
+// ════════════════════════════════════════════
+function acFiltrar() {
+  var q = document.getElementById('pr-cliente-search').value.toLowerCase().trim();
+  var list = DB.get('clientes');
+  var matches = list.filter(function(c) { return !q || c.nome.toLowerCase().indexOf(q) >= 0; });
+  var dd = document.getElementById('pr-ac-dropdown');
+
+  if (!matches.length) {
+    dd.innerHTML = '<div class="ac-item" style="color:var(--text2)">Nenhum resultado. <button type="button" onclick="abrirCadRapido()" style="color:var(--navy);background:none;border:none;cursor:pointer;font-weight:700;text-decoration:underline">Cadastrar agora</button></div>';
+    dd.style.display = 'block'; return;
+  }
+  dd.innerHTML = matches.map(function(c) {
+    var ri = list.indexOf(c);
+    return '<div class="ac-item" onclick="acSelecionar(' + ri + ')"><strong>' + c.nome + '</strong><small>' + (c.doc ? c.doc + ' · ' : '') + (c.tel || '') + '</small></div>';
+  }).join('');
+  dd.style.display = 'block';
+}
+
+function acFechar() { var dd = document.getElementById('pr-ac-dropdown'); if (dd) dd.style.display = 'none'; }
+
+function acSelecionar(i) {
+  var c = DB.get('clientes')[i];
+  document.getElementById('pr-cliente-idx').value = i;
+  document.getElementById('pr-cliente-search').value = '';
+  document.getElementById('pr-ac-dropdown').style.display = 'none';
+  document.getElementById('pr-cliente-nome').textContent = c.nome;
+  document.getElementById('pr-cliente-sel').style.display = 'flex';
+}
+
+function acLimpar() {
+  document.getElementById('pr-cliente-idx').value = '';
+  document.getElementById('pr-cliente-search').value = '';
+  document.getElementById('pr-cliente-sel').style.display = 'none';
+}
+
+function abrirCadRapido() {
+  acFechar();
+  var q = document.getElementById('pr-cliente-search').value.trim();
+  setVal('cr-nome', q);
+  document.getElementById('modal-cad-rapido').classList.add('open');
+}
+
+function salvarCadRapido() {
+  var nome = document.getElementById('cr-nome').value.trim();
+  if (!nome) { alert('Informe o nome do cliente.'); return; }
+  var obj = { nome: nome, tipo: document.getElementById('cr-tipo').value, doc: document.getElementById('cr-doc').value, tel: document.getElementById('cr-tel').value, email: document.getElementById('cr-email').value, rg: '', nasc: '', end: '', prof: '', status: 'Ativo', obs: '' };
+  var list = DB.get('clientes');
+  list.push(obj);
+  DB.set('clientes', list);
+  var novoIdx = list.length - 1;
+  closeModal('modal-cad-rapido');
+  clrFields(['cr-nome', 'cr-doc', 'cr-tel', 'cr-email']);
+  acSelecionar(novoIdx);
+  renderClientes();
+  renderDash();
+}
+
+// ════════════════════════════════════════════
+// CLIENTES
+// ════════════════════════════════════════════
+function salvarCliente() {
+  var nome = document.getElementById('cl-nome').value.trim();
+  if (!nome) { alert('Informe o nome.'); return; }
+  var obj = { nome: nome, tipo: document.getElementById('cl-tipo').value, doc: document.getElementById('cl-doc').value, rg: document.getElementById('cl-rg').value, nasc: document.getElementById('cl-nasc').value, tel: document.getElementById('cl-tel').value, email: document.getElementById('cl-email').value, end: document.getElementById('cl-end').value, prof: document.getElementById('cl-prof').value, status: document.getElementById('cl-status').value, obs: document.getElementById('cl-obs').value };
+  var l = DB.get('clientes');
+  if (editIdx.clientes >= 0) l[editIdx.clientes] = obj; else l.push(obj);
+  DB.set('clientes', l);
+  closeModal('modal-cliente');
+  clrFields(['cl-nome', 'cl-doc', 'cl-rg', 'cl-nasc', 'cl-tel', 'cl-email', 'cl-end', 'cl-prof', 'cl-obs']);
+  renderClientes(); renderDash();
+}
+
+function editCliente(i) {
+  var c = DB.get('clientes')[i]; editIdx.clientes = i;
+  document.getElementById('t-cliente').textContent = 'Editar Cliente';
+  setVal('cl-nome', c.nome); setVal('cl-tipo', c.tipo); setVal('cl-doc', c.doc); setVal('cl-rg', c.rg);
+  setVal('cl-nasc', c.nasc); setVal('cl-tel', c.tel); setVal('cl-email', c.email);
+  setVal('cl-end', c.end); setVal('cl-prof', c.prof); setVal('cl-status', c.status); setVal('cl-obs', c.obs);
+  document.getElementById('modal-cliente').classList.add('open');
+}
+
+function delCliente(i) {
+  if (!confirm('Excluir cliente?')) return;
+  var l = DB.get('clientes'); l.splice(i, 1); DB.set('clientes', l);
+  renderClientes(); renderDash();
+}
+
+function renderClientes(f) {
+  f = f || '';
+  var list = DB.get('clientes'), fl = f.toLowerCase();
+  var rows = list.filter(function(c) { return !fl || c.nome.toLowerCase().indexOf(fl) >= 0 || (c.doc || '').indexOf(fl) >= 0; });
+  var tb = document.getElementById('tb-clientes');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="empty-icon">👤</div><p>Nenhum cliente</p></div></td></tr>'; return; }
+  tb.innerHTML = rows.map(function(c) {
+    var ri = list.indexOf(c);
+    return '<tr><td><strong>' + c.nome + '</strong></td><td class="mono">' + (c.doc || '—') + '</td><td>' + (c.tel || '—') + '</td><td>' + (c.email || '—') + '</td><td>' + c.tipo + '</td><td><span class="chip ' + (c.status === 'Ativo' ? 'ativo' : 'arquivado') + '">' + c.status + '</span></td><td><div class="actions"><button class="btn btn-ghost btn-sm" onclick="editCliente(' + ri + ')">✏️</button><button class="btn btn-danger btn-sm" onclick="delCliente(' + ri + ')">🗑️</button></div></td></tr>';
+  }).join('');
+}
+function filterClientes(v) { renderClientes(v); }
+
+// ════════════════════════════════════════════
+// PROCESSOS
+// ════════════════════════════════════════════
+function salvarProcesso() {
+  var ci = document.getElementById('pr-cliente-idx').value;
+  if (ci === '') { alert('Selecione um cliente.'); return; }
+  var cl = DB.get('clientes');
+  var obj = {
+    num: document.getElementById('pr-num').value.trim(),
+    clienteIdx: ci,
+    clienteNome: cl[parseInt(ci)] ? cl[parseInt(ci)].nome : '',
+    contra: document.getElementById('pr-contra').value,
+    comarca: document.getElementById('pr-comarca').value,
+    vara: document.getElementById('pr-vara').value,
+    area: document.getElementById('pr-area').value,
+    fase: document.getElementById('pr-fase').value,
+    valor: document.getElementById('pr-valor').value,
+    data: document.getElementById('pr-data').value,
+    indicacao: document.getElementById('pr-indicacao').value,
+    status: document.getElementById('pr-status').value,
+    resumo: document.getElementById('pr-resumo').value,
+    obs: document.getElementById('pr-obs').value
+  };
+  var l = DB.get('processos');
+  var isEdit = editIdx.processos >= 0;
+  var editedIdx = editIdx.processos;
+  if (isEdit) l[editedIdx] = obj; else l.push(obj);
+  DB.set('processos', l);
+  closeModal('modal-processo');
+  acLimpar();
+  clrFields(['pr-num', 'pr-contra', 'pr-comarca', 'pr-vara', 'pr-valor', 'pr-resumo', 'pr-obs', 'pr-indicacao', 'pr-data']);
+  renderProcessos(); renderDash();
+  if (curProc >= 0) abrirDetalhe(isEdit ? editedIdx : l.length - 1);
+}
+
+function editProcesso(i) {
+  var p = DB.get('processos')[i]; editIdx.processos = i;
+  document.getElementById('t-processo').textContent = 'Editar Processo';
+  setVal('pr-num', p.num); setVal('pr-contra', p.contra); setVal('pr-comarca', p.comarca);
+  setVal('pr-vara', p.vara); setVal('pr-area', p.area); setVal('pr-fase', p.fase);
+  setVal('pr-valor', p.valor); setVal('pr-data', p.data); setVal('pr-indicacao', p.indicacao);
+  setVal('pr-status', p.status); setVal('pr-resumo', p.resumo); setVal('pr-obs', p.obs);
+  // Preencher cliente selecionado
+  document.getElementById('pr-cliente-idx').value = p.clienteIdx || '';
+  document.getElementById('pr-cliente-nome').textContent = p.clienteNome || '';
+  document.getElementById('pr-cliente-sel').style.display = p.clienteNome ? 'flex' : 'none';
+  document.getElementById('modal-processo').classList.add('open');
+}
+
+function delProcesso(i) {
+  if (!confirm('Excluir este processo?')) return;
+  var l = DB.get('processos'); l.splice(i, 1); DB.set('processos', l);
+  fecharDetalhe(); renderProcessos(); renderDash();
+}
+
+function renderProcessos(f) {
+  f = f || '';
+  var list = DB.get('processos'), fl = f.toLowerCase();
+  var rows = list.filter(function(p) { return !fl || (p.num || '').toLowerCase().indexOf(fl) >= 0 || (p.clienteNome || '').toLowerCase().indexOf(fl) >= 0; });
+  var tb = document.getElementById('tb-processos');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="empty-icon">⚖️</div><p>Nenhum processo</p></div></td></tr>'; return; }
+  tb.innerHTML = rows.map(function(p) {
+    var ri = list.indexOf(p);
+    var c = AREA_COLORS[p.area] || 'var(--navy)';
+    return '<tr>' +
+      '<td class="mono" style="cursor:pointer;color:var(--navy);font-weight:700" onclick="abrirDetalhe(' + ri + ')">' + (p.num || 'S/N') + '</td>' +
+      '<td><strong style="cursor:pointer" onclick="abrirDetalhe(' + ri + ')">' + (p.clienteNome || '—') + '</strong></td>' +
+      '<td>' + (p.comarca || '—') + '</td>' +
+      '<td>' + (p.vara || '—') + '</td>' +
+      '<td><span style="color:' + c + ';font-weight:700;font-size:0.79rem">' + (p.area || '—') + '</span></td>' +
+      '<td>' + (p.fase || '—') + '</td>' +
+      '<td><span class="chip ' + (p.status === 'Ativo' ? 'ativo' : 'arquivado') + '">' + p.status + '</span></td>' +
+      '<td><div class="actions"><button class="btn btn-ghost btn-sm" onclick="abrirDetalhe(' + ri + ')">🔍 Ver</button><button class="btn btn-ghost btn-sm" onclick="editProcesso(' + ri + ')">✏️</button><button class="btn btn-danger btn-sm" onclick="delProcesso(' + ri + ')">🗑️</button></div></td>' +
+      '</tr>';
+  }).join('');
+}
+function filterProcessos(v) { renderProcessos(v); }
+
+// ════════════════════════════════════════════
+// DETALHE DO PROCESSO
+// ════════════════════════════════════════════
+function abrirDetalhe(i) {
+  curProc = i;
+  var p = DB.get('processos')[i];
+  document.getElementById('proc-list-view').style.display = 'none';
+  document.getElementById('proc-detail-view').style.display = 'block';
+  document.getElementById('det-num').textContent = p.num || 'Sem número CNJ';
+  document.getElementById('det-cliente').textContent = p.clienteNome || 'Sem cliente';
+  var cc = AREA_COLORS[p.area] || 'var(--navy)';
+  document.getElementById('det-chips').innerHTML =
+    '<span style="background:' + cc + '22;border:1px solid ' + cc + '55;color:' + cc + ';font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:99px">' + (p.area || '') + '</span> ' +
+    '<span class="chip ' + (p.status === 'Ativo' ? 'ativo' : 'arquivado') + '">' + p.status + '</span> ' +
+    '<span style="background:var(--surface2);border:1px solid var(--border);font-size:0.72rem;color:var(--text2);padding:2px 10px;border-radius:99px">' + (p.fase || '') + '</span>';
+  document.getElementById('det-resumo').textContent = p.resumo || '—';
+  document.getElementById('det-obs').textContent = p.obs || '—';
+  document.getElementById('det-edit-btn').onclick = function() { editProcesso(i); };
+  document.getElementById('det-del-btn').onclick = function() { delProcesso(i); };
+  var metas = [
+    { l: 'Comarca', v: p.comarca || '—' }, { l: 'Vara / Fórum', v: p.vara || '—' },
+    { l: 'Parte Adversa', v: p.contra || '—' }, { l: 'Valor da Causa', v: p.valor || '—' },
+    { l: 'Distribuição', v: fmtD(p.data) }, { l: 'Indicação de', v: p.indicacao || '—' }
+  ];
+  document.getElementById('det-meta').innerHTML = metas.map(function(m) {
+    return '<div class="proc-meta-item"><div class="proc-meta-label">' + m.l + '</div><div class="proc-meta-value">' + m.v + '</div></div>';
+  }).join('');
+  document.querySelectorAll('.proc-tab-content').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('pt-resumo').classList.add('active');
+  document.querySelectorAll('.proc-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelector('.proc-tab').classList.add('active');
+  renderDetPrazos(); renderDetAg(); renderDetComp(); renderDetHon();
+}
+
+function fecharDetalhe() {
+  curProc = -1;
+  document.getElementById('proc-list-view').style.display = '';
+  document.getElementById('proc-detail-view').style.display = 'none';
+}
+
+function novoVinc(tipo) {
+  populateSel();
+  var p = DB.get('processos')[curProc];
+  if (tipo === 'prazo') {
+    setVal('pz-processo', curProc); setVal('pz-cliente', p ? p.clienteIdx : '');
+    openModal('modal-prazo');
+  } else if (tipo === 'audiencia') {
+    setVal('ag-processo', curProc); setVal('ag-cliente', p ? p.clienteIdx : '');
+    setVal('ag-tipo', 'Audiência'); openModal('modal-agenda');
+  } else if (tipo === 'compromisso') {
+    openModal('modal-compromisso');
+  } else if (tipo === 'honorario') {
+    setVal('hon-processo', curProc); setVal('hon-cliente', p ? p.clienteIdx : '');
+    openModal('modal-honrario');
+  }
+}
+
+function renderDetPrazos() {
+  if (curProc < 0) return;
+  var list = DB.get('prazos').map(function(p, i) { return Object.assign({}, p, { _i: i }); }).filter(function(p) { return String(p.processoIdx) === String(curProc); });
+  var tb = document.getElementById('det-prazos-tb');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="9"><div class="empty"><div class="empty-icon">⏱️</div><p>Nenhum prazo vinculado</p></div></td></tr>'; return; }
+  tb.innerHTML = list.map(function(p) { return pzRow(p, p._i, true); }).join('');
+}
+
+function renderDetAg() {
+  if (curProc < 0) return;
+  var list = DB.get('agenda').map(function(a, i) { return Object.assign({}, a, { _i: i }); }).filter(function(a) { return String(a.processoIdx) === String(curProc); });
+  var c = document.getElementById('det-ag-list');
+  if (!list.length) { c.innerHTML = '<div class="empty"><div class="empty-icon">📅</div><p>Nenhuma audiência vinculada</p></div>'; return; }
+  c.innerHTML = list.map(function(ev) { return agCard(ev, ev._i); }).join('');
+}
+
+function renderDetComp() {
+  if (curProc < 0) return;
+  var list = DB.get('compromissos').map(function(c, i) { return Object.assign({}, c, { _i: i }); }).filter(function(c) { return String(c.processoIdx) === String(curProc); });
+  var tb = document.getElementById('det-comp-tb');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="empty-icon">📌</div><p>Nenhum compromisso</p></div></td></tr>'; return; }
+  tb.innerHTML = list.map(function(c) {
+    return '<tr><td><strong>' + c.desc + '</strong>' + (c.obs ? '<br><small style="color:var(--text2)">' + c.obs + '</small>' : '') + '</td><td class="mono">' + fmtD(c.data) + '</td><td>' + (c.hora || '—') + '</td><td>' + (c.local || '—') + '</td>' +
+      '<td><span class="chip ' + (c.status === 'Concluído' ? 'concluido' : 'pendente') + '">' + c.status + '</span></td>' +
+      '<td><div class="actions">' + (c.status !== 'Concluído' ? '<button class="btn btn-success btn-xs" onclick="concluirComp(' + c._i + ')">✅</button>' : '') + '<button class="btn btn-ghost btn-xs" onclick="editComp(' + c._i + ')">✏️</button><button class="btn btn-danger btn-xs" onclick="delComp(' + c._i + ')">🗑️</button></div></td></tr>';
+  }).join('');
+}
+
+function renderDetHon() {
+  if (curProc < 0) return;
+  var list = DB.get('honorarios').map(function(h, i) { return Object.assign({}, h, { _i: i }); }).filter(function(h) { return String(h.processoIdx) === String(curProc); });
+  var tb = document.getElementById('det-hon-tb');
+  var t = tod();
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="empty-icon">💰</div><p>Nenhum honorário</p></div></td></tr>'; return; }
+  tb.innerHTML = list.map(function(h) {
+    var isV = h.status !== 'Pago' && h.venc && h.venc < t;
+    var st = isV ? 'Vencido' : h.status;
+    return '<tr><td><strong>' + h.desc + '</strong></td><td style="color:var(--green);font-weight:700">' + fmt(h.valor) + '</td><td class="mono">' + fmtD(h.venc) + '</td><td class="mono">' + fmtD(h.pgto) + '</td>' +
+      '<td><span class="chip ' + (st === 'Pago' ? 'pago' : st === 'Vencido' ? 'vencido' : 'receber') + '">' + st + '</span></td>' +
+      '<td><div class="actions">' + (h.status !== 'Pago' ? '<button class="btn btn-success btn-xs" onclick="marcarPago(' + h._i + ')">✅ Pago</button>' : '') + '<button class="btn btn-ghost btn-xs" onclick="editHonorario(' + h._i + ')">✏️</button><button class="btn btn-danger btn-xs" onclick="delHonorario(' + h._i + ')">🗑️</button></div></td></tr>';
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+// HONORÁRIOS
+// ════════════════════════════════════════════
+function salvarHonorario() {
+  var desc = document.getElementById('hon-desc').value.trim();
+  var valorRaw = document.getElementById('hon-valor').value;
+  var valor = extrairValor(valorRaw);
+  if (!desc || !valor) { alert('Preencha descrição e valor.'); return; }
+  var ci = document.getElementById('hon-cliente').value;
+  var pi = document.getElementById('hon-processo').value;
+  var cl = DB.get('clientes'), pr = DB.get('processos');
+  var obj = { desc: desc, clienteIdx: ci, clienteNome: ci !== '' ? (cl[parseInt(ci)] ? cl[parseInt(ci)].nome : '') : '', processoIdx: pi, processoNum: pi !== '' ? (pr[parseInt(pi)] ? (pr[parseInt(pi)].num || 'S/N') : '') : '', valor: valor, venc: document.getElementById('hon-venc').value, pgto: document.getElementById('hon-pgto').value, status: document.getElementById('hon-status').value, obs: document.getElementById('hon-obs').value };
+  var l = DB.get('honorarios');
+  if (editIdx.honorarios >= 0) l[editIdx.honorarios] = obj; else l.push(obj);
+  DB.set('honorarios', l);
+  closeModal('modal-honrario');
+  clrFields(['hon-desc', 'hon-valor', 'hon-venc', 'hon-pgto', 'hon-obs']);
+  renderHonorarios(); renderDash(); if (curProc >= 0) renderDetHon();
+}
+
+function editHonorario(i) {
+  var h = DB.get('honorarios')[i]; editIdx.honorarios = i;
+  document.getElementById('t-hon').textContent = 'Editar Honorário';
+  setVal('hon-desc', h.desc);
+  // Formatar valor ao editar
+  var elV = document.getElementById('hon-valor');
+  if (h.valor) { elV.value = ''; mascaraMoedaVal(elV, Math.round(h.valor * 100)); } else { elV.value = ''; }
+  setVal('hon-venc', h.venc);
+  setVal('hon-pgto', h.pgto); setVal('hon-status', h.status); setVal('hon-obs', h.obs);
+  populateSel();
+  setVal('hon-cliente', h.clienteIdx || ''); setVal('hon-processo', h.processoIdx || '');
+  document.getElementById('modal-honrario').classList.add('open');
+}
+
+function delHonorario(i) {
+  if (!confirm('Excluir?')) return;
+  var l = DB.get('honorarios'); l.splice(i, 1); DB.set('honorarios', l);
+  renderHonorarios(); renderDash(); if (curProc >= 0) renderDetHon();
+}
+
+function marcarPago(i) {
+  var l = DB.get('honorarios'); l[i].status = 'Pago'; l[i].pgto = tod();
+  DB.set('honorarios', l); renderHonorarios(); renderDash(); if (curProc >= 0) renderDetHon();
+}
+
+function renderHonorarios() {
+  var list = DB.get('honorarios'), t = tod();
+  var rec = 0, pago = 0, venc = 0;
+  list.forEach(function(h) {
+    if (h.status === 'Pago') pago += h.valor;
+    else if (h.status === 'Vencido' || (h.status === 'A Receber' && h.venc && h.venc < t)) venc += h.valor;
+    else rec += h.valor;
+  });
+  document.getElementById('hon-total-receber').textContent = fmt(rec);
+  document.getElementById('hon-total-pago').textContent = fmt(pago);
+  document.getElementById('hon-total-vencido').textContent = fmt(venc);
+  var tb = document.getElementById('tb-honorarios');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="7"><div class="empty"><div class="empty-icon">💰</div><p>Nenhum honorário</p></div></td></tr>'; return; }
+  tb.innerHTML = list.map(function(h, i) {
+    var isV = h.status !== 'Pago' && h.venc && h.venc < t;
+    var st = isV ? 'Vencido' : h.status;
+    return '<tr><td><strong>' + h.desc + '</strong>' + (h.obs ? '<br><small style="color:var(--text2)">' + h.obs + '</small>' : '') + '</td>' +
+      '<td>' + (h.clienteNome || '—') + '<br><span class="mono" style="font-size:0.72rem">' + (h.processoNum || '') + '</span></td>' +
+      '<td style="color:var(--green);font-weight:700">' + fmt(h.valor) + '</td>' +
+      '<td class="mono">' + fmtD(h.venc) + '</td><td class="mono">' + fmtD(h.pgto) + '</td>' +
+      '<td><span class="chip ' + (st === 'Pago' ? 'pago' : st === 'Vencido' ? 'vencido' : 'receber') + '">' + st + '</span></td>' +
+      '<td><div class="actions">' + (h.status !== 'Pago' ? '<button class="btn btn-success btn-sm" onclick="marcarPago(' + i + ')">✅ Pago</button>' : '') + '<button class="btn btn-ghost btn-sm" onclick="editHonorario(' + i + ')">✏️</button><button class="btn btn-danger btn-sm" onclick="delHonorario(' + i + ')">🗑️</button></div></td></tr>';
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+// AGENDA
+// ════════════════════════════════════════════
+function agCard(ev, i) {
+  var parts = ev.data.split('-');
+  var months = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  var c = TIPO_COLORS[ev.tipo] || '#99a5b5';
+  var ip = ev.data < tod();
+  return '<div class="agenda-card" style="opacity:' + (ip ? 0.55 : 1) + '">' +
+    '<div class="agenda-date"><div class="agenda-day">' + parts[2] + '</div><div class="agenda-month">' + months[parseInt(parts[1]) - 1] + '</div></div>' +
+    '<div class="agenda-info"><div class="agenda-title">' + ev.titulo + '</div>' +
+    '<div class="agenda-meta"><span><span class="type-dot" style="background:' + c + '"></span>' + ev.tipo + '</span>' +
+    (ev.hora ? '<span>🕐 ' + ev.hora + '</span>' : '') +
+    (ev.local ? '<span>📍 ' + ev.local + '</span>' : '') +
+    (ev.clienteNome ? '<span>👤 ' + ev.clienteNome + '</span>' : '') +
+    (ev.processoNum ? '<span class="mono" style="font-size:0.71rem">⚖️ ' + ev.processoNum + '</span>' : '') +
+    '</div>' + (ev.obs ? '<div style="margin-top:4px;font-size:0.76rem;color:var(--text2)">' + ev.obs + '</div>' : '') + '</div>' +
+    '<div style="display:flex;gap:5px;align-self:flex-start;flex-shrink:0">' +
+    '<button class="btn btn-ghost btn-xs" onclick="editAgenda(' + i + ')">✏️</button>' +
+    '<button class="btn btn-danger btn-xs" onclick="delAgenda(' + i + ')">🗑️</button>' +
+    '</div></div>';
+}
+
+function editAgenda(i) {
+  var ev = DB.get('agenda')[i]; editIdx.agenda = i;
+  document.getElementById('t-agenda').textContent = 'Editar Evento';
+  setVal('ag-titulo', ev.titulo); setVal('ag-tipo', ev.tipo);
+  setVal('ag-data', ev.data); setVal('ag-hora', ev.hora);
+  setVal('ag-local', ev.local); setVal('ag-obs', ev.obs);
+  populateSel();
+  setVal('ag-cliente', ev.clienteIdx || '');
+  setVal('ag-processo', ev.processoIdx || '');
+  document.getElementById('modal-agenda').classList.add('open');
+}
+
+function salvarAgenda() {
+  var titulo = document.getElementById('ag-titulo').value.trim();
+  var data = document.getElementById('ag-data').value;
+  if (!titulo || !data) { alert('Preencha título e data.'); return; }
+  var ci = document.getElementById('ag-cliente').value;
+  var pi = document.getElementById('ag-processo').value;
+  var cl = DB.get('clientes'), pr = DB.get('processos');
+  var obj = { titulo: titulo, tipo: document.getElementById('ag-tipo').value, clienteIdx: ci, clienteNome: ci !== '' ? (cl[parseInt(ci)] ? cl[parseInt(ci)].nome : '') : '', processoIdx: pi, processoNum: pi !== '' ? (pr[parseInt(pi)] ? (pr[parseInt(pi)].num || 'S/N') : '') : '', data: data, hora: document.getElementById('ag-hora').value, local: document.getElementById('ag-local').value, obs: document.getElementById('ag-obs').value };
+  var l = DB.get('agenda');
+  if (editIdx.agenda >= 0) l[editIdx.agenda] = obj; else l.push(obj);
+  l.sort(function(a, b) { return a.data.localeCompare(b.data); });
+  DB.set('agenda', l);
+  closeModal('modal-agenda');
+  document.getElementById('t-agenda').textContent = 'Novo Evento';
+  clrFields(['ag-titulo', 'ag-data', 'ag-hora', 'ag-local', 'ag-obs']);
+  renderAgenda(); renderDash(); if (curProc >= 0) renderDetAg();
+}
+
+function delAgenda(i) {
+  if (!confirm('Excluir?')) return;
+  var l = DB.get('agenda'); l.splice(i, 1); DB.set('agenda', l);
+  renderAgenda(); renderDash(); if (curProc >= 0) renderDetAg();
+}
+
+function renderAgenda() {
+  var l = DB.get('agenda');
+  var c = document.getElementById('agenda-list');
+  c.innerHTML = l.length ? l.map(function(ev, i) { return agCard(ev, i); }).join('') : '<div class="empty"><div class="empty-icon">📅</div><p>Nenhum evento</p></div>';
+}
+
+// ════════════════════════════════════════════
+// PRAZOS
+// ════════════════════════════════════════════
+function pzRow(p, i, compact) {
+  var d = diffDays(p.data);
+  var isConcl = p.status === 'Concluído';
+  var dot = isConcl ? 'var(--text3)' : (d < 0 ? 'var(--red)' : (d <= 7 ? 'var(--orange)' : 'var(--green)'));
+  var dLbl, dStyle;
+  if (isConcl) { dLbl = 'Concluído'; dStyle = ''; }
+  else if (d < 0) { dLbl = 'Expirou há ' + Math.abs(d) + 'd'; dStyle = 'color:var(--red);font-weight:700'; }
+  else if (d === 0) { dLbl = 'HOJE!'; dStyle = 'color:var(--red);font-weight:700'; }
+  else { dLbl = d + ' dia' + (d !== 1 ? 's' : ''); dStyle = 'color:' + (d <= 3 ? 'var(--red)' : d <= 7 ? 'var(--orange)' : 'var(--green)') + ';font-weight:700'; }
+  var sitClass = isConcl ? 'concluido' : (d < 0 ? 'expirado' : (d <= 7 ? 'expirando' : 'em-dia'));
+  var sitLbl = isConcl ? 'Concluído' : (d < 0 ? 'Expirado' : (d <= 7 ? 'Expirando' : 'Em dia'));
+  var procCol = compact ? '' : ('<td>' + (p.clienteNome || '—') + '<br><span class="mono" style="font-size:0.71rem">' + (p.processoNum || '') + '</span></td>');
+  return '<tr>' +
+    '<td><div class="pz-dot" style="background:' + dot + '"></div></td>' +
+    '<td><strong>' + p.desc + '</strong>' + (p.prioridade === 'Urgente' ? ' <span class="chip urgente" style="font-size:0.65rem">URGENTE</span>' : '') + (p.obs ? '<br><small style="color:var(--text2)">' + p.obs + '</small>' : '') + '</td>' +
+    procCol +
+    '<td>' + p.tipo + '</td>' +
+    '<td class="mono" style="font-weight:600">' + fmtD(p.data) + '</td>' +
+    '<td>' + (p.hora || '—') + '</td>' +
+    '<td style="' + dStyle + '">' + dLbl + '</td>' +
+    '<td><span class="chip ' + (p.prioridade === 'Urgente' ? 'urgente' : 'em-dia') + '">' + (p.prioridade || 'Normal') + '</span></td>' +
+    '<td><span class="chip ' + sitClass + '">' + sitLbl + '</span></td>' +
+    '<td><div class="actions">' +
+    (!isConcl ? '<button class="btn btn-success btn-xs" onclick="concluirPrazo(' + i + ')">✅</button>' : '') +
+    '<button class="btn btn-ghost btn-xs" onclick="editPrazo(' + i + ')">✏️</button>' +
+    '<button class="btn btn-danger btn-xs" onclick="delPrazo(' + i + ')">🗑️</button>' +
+    '</div></td></tr>';
+}
+
+function salvarPrazo() {
+  var desc = document.getElementById('pz-desc').value.trim();
+  var data = document.getElementById('pz-data').value;
+  if (!desc || !data) { alert('Preencha a descrição e a data.'); return; }
+  var ci = document.getElementById('pz-cliente').value;
+  var pi = document.getElementById('pz-processo').value;
+  var cl = DB.get('clientes'), pr = DB.get('processos');
+  var obj = { desc: desc, tipo: document.getElementById('pz-tipo').value, prioridade: document.getElementById('pz-prioridade').value, clienteIdx: ci, clienteNome: ci !== '' ? (cl[parseInt(ci)] ? cl[parseInt(ci)].nome : '') : '', processoIdx: pi, processoNum: pi !== '' ? (pr[parseInt(pi)] ? (pr[parseInt(pi)].num || 'S/N') : '') : '', data: data, hora: document.getElementById('pz-hora').value, status: document.getElementById('pz-status').value, obs: document.getElementById('pz-obs').value };
+  var l = DB.get('prazos');
+  if (editIdx.prazos >= 0) l[editIdx.prazos] = obj; else l.push(obj);
+  l.sort(function(a, b) { return a.data.localeCompare(b.data); });
+  DB.set('prazos', l);
+  closeModal('modal-prazo');
+  clrFields(['pz-desc', 'pz-data', 'pz-hora', 'pz-obs']);
+  renderPrazos(); renderDash(); if (curProc >= 0) renderDetPrazos();
+}
+
+function editPrazo(i) {
+  var p = DB.get('prazos')[i]; editIdx.prazos = i;
+  document.getElementById('t-prazo').textContent = 'Editar Prazo';
+  setVal('pz-desc', p.desc); setVal('pz-tipo', p.tipo); setVal('pz-prioridade', p.prioridade);
+  setVal('pz-data', p.data); setVal('pz-hora', p.hora); setVal('pz-status', p.status); setVal('pz-obs', p.obs);
+  populateSel();
+  setVal('pz-cliente', p.clienteIdx || ''); setVal('pz-processo', p.processoIdx || '');
+  document.getElementById('modal-prazo').classList.add('open');
+}
+
+function delPrazo(i) {
+  if (!confirm('Excluir?')) return;
+  var l = DB.get('prazos'); l.splice(i, 1); DB.set('prazos', l);
+  renderPrazos(); renderDash(); if (curProc >= 0) renderDetPrazos();
+}
+
+function concluirPrazo(i) {
+  var l = DB.get('prazos'); l[i].status = 'Concluído'; DB.set('prazos', l);
+  renderPrazos(); renderDash(); if (curProc >= 0) renderDetPrazos();
+}
+
+function renderPrazos() {
+  var list = DB.get('prazos');
+  var tb = document.getElementById('tb-prazos');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="10"><div class="empty"><div class="empty-icon">⏱️</div><p>Nenhum prazo</p></div></td></tr>'; return; }
+  var ord = list.map(function(p, i) { return Object.assign({}, p, { _i: i }); }).sort(function(a, b) {
+    if (a.status === 'Concluído' && b.status !== 'Concluído') return 1;
+    if (b.status === 'Concluído' && a.status !== 'Concluído') return -1;
+    return a.data.localeCompare(b.data);
+  });
+  tb.innerHTML = ord.map(function(p) { return pzRow(p, p._i, false); }).join('');
+}
+
+// ════════════════════════════════════════════
+// COMPROMISSOS
+// ════════════════════════════════════════════
+function salvarCompromisso() {
+  var desc = document.getElementById('comp-desc').value.trim();
+  var data = document.getElementById('comp-data').value;
+  if (!desc || !data) { alert('Preencha descrição e data.'); return; }
+  var obj = { desc: desc, data: data, hora: document.getElementById('comp-hora').value, local: document.getElementById('comp-local').value, status: document.getElementById('comp-status').value, obs: document.getElementById('comp-obs').value, processoIdx: curProc };
+  var l = DB.get('compromissos');
+  if (editIdx.compromissos >= 0) { obj.processoIdx = l[editIdx.compromissos].processoIdx; l[editIdx.compromissos] = obj; }
+  else l.push(obj);
+  DB.set('compromissos', l);
+  closeModal('modal-compromisso');
+  clrFields(['comp-desc', 'comp-data', 'comp-hora', 'comp-local', 'comp-obs']);
+  if (curProc >= 0) renderDetComp();
+}
+
+function delComp(i) {
+  if (!confirm('Excluir?')) return;
+  var l = DB.get('compromissos'); l.splice(i, 1); DB.set('compromissos', l);
+  if (curProc >= 0) renderDetComp();
+}
+
+function editComp(i) {
+  var c = DB.get('compromissos')[i]; editIdx.compromissos = i;
+  setVal('comp-desc', c.desc); setVal('comp-data', c.data);
+  setVal('comp-hora', c.hora); setVal('comp-local', c.local);
+  setVal('comp-status', c.status); setVal('comp-obs', c.obs);
+  document.getElementById('modal-compromisso').classList.add('open');
+}
+
+function concluirComp(i) {
+  var l = DB.get('compromissos'); l[i].status = 'Concluído'; DB.set('compromissos', l);
+  if (curProc >= 0) renderDetComp();
+}
+
+// ════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════
+function renderDash() {
+  var cl = DB.get('clientes'), pr = DB.get('processos'), hon = DB.get('honorarios'), ag = DB.get('agenda'), pz = DB.get('prazos');
+  var t = tod(), mA = t.substring(0, 7);
+  document.getElementById('s-clientes').textContent = cl.length;
+  document.getElementById('s-processos').textContent = pr.filter(function(p) { return p.status === 'Ativo'; }).length;
+  var rec = 0, pagoM = 0;
+  hon.forEach(function(h) { if (h.status !== 'Pago') rec += h.valor; if (h.status === 'Pago' && (h.pgto || '').indexOf(mA) === 0) pagoM += h.valor; });
+  document.getElementById('s-receber').textContent = fmt(rec);
+  document.getElementById('s-recebido').textContent = fmt(pagoM);
+  document.getElementById('s-prazos').textContent = pz.filter(function(p) { return p.status !== 'Concluído' && diffDays(p.data) >= 0 && diffDays(p.data) <= 7; }).length;
+  document.getElementById('s-audiencias').textContent = ag.filter(function(e) { return e.data >= t && diffDays(e.data) <= 30; }).length;
+
+  var urg = pz.filter(function(p) { return p.status !== 'Concluído' && diffDays(p.data) >= 0 && diffDays(p.data) <= 2; });
+  var exp = pz.filter(function(p) { return p.status !== 'Concluído' && diffDays(p.data) < 0; });
+  var ab = document.getElementById('urgent-alert');
+  if (urg.length || exp.length) {
+    ab.style.display = 'flex';
+    document.getElementById('urgent-text').textContent = (urg.length ? urg.length + ' prazo(s) vencem em 2 dias! ' : '') + (exp.length ? exp.length + ' prazo(s) já expiraram!' : '') + ' → Verifique a aba Prazos.';
+  } else { ab.style.display = 'none'; }
+
+  var dp = document.getElementById('dash-prazos-list');
+  var pp = pz.filter(function(p) { return p.status !== 'Concluído'; }).sort(function(a, b) { return a.data.localeCompare(b.data); }).slice(0, 5);
+  dp.innerHTML = pp.length ? pp.map(function(p) {
+    var d = diffDays(p.data);
+    var c = d < 0 ? 'var(--red)' : (d <= 3 ? 'var(--red)' : (d <= 7 ? 'var(--orange)' : 'var(--green))'));
+    return '<div class="list-item"><div class="li-dot" style="background:' + c + '"></div><div class="li-info"><div class="li-title">' + p.desc + '</div><div class="li-sub">' + (p.clienteNome || '') + (p.tipo ? ' · ' + p.tipo : '') + '</div></div><div class="li-right"><div class="li-value" style="color:' + c + ';font-size:0.8rem">' + (d < 0 ? 'Expirado' : (d === 0 ? 'Hoje' : d + 'd')) + '</div><div class="li-date">' + fmtD(p.data) + (p.hora ? ' ' + p.hora : '') + '</div></div></div>';
+  }).join('') : '<div class="empty"><div class="empty-icon">✅</div><p>Nenhum prazo pendente</p></div>';
+
+  var da = document.getElementById('dash-audiencias-list');
+  var pa = ag.filter(function(e) { return e.data >= t; }).slice(0, 5);
+  da.innerHTML = pa.length ? pa.map(function(e) {
+    var c = TIPO_COLORS[e.tipo] || '#99a5b5';
+    return '<div class="list-item"><div class="li-dot" style="background:' + c + '"></div><div class="li-info"><div class="li-title">' + e.titulo + '</div><div class="li-sub">' + e.tipo + (e.local ? ' · ' + e.local : '') + '</div></div><div class="li-right"><div class="li-date">' + fmtD(e.data) + '</div><div class="li-date">' + (e.hora || '') + '</div></div></div>';
+  }).join('') : '<div class="empty"><div class="empty-icon">📅</div><p>Sem eventos futuros</p></div>';
+
+  var dh = document.getElementById('dash-hon-list');
+  var ph = hon.filter(function(h) { return h.status !== 'Pago'; }).slice(0, 5);
+  dh.innerHTML = ph.length ? ph.map(function(h) {
+    return '<div class="list-item"><div class="li-dot" style="background:var(--gold)"></div><div class="li-info"><div class="li-title">' + h.desc + '</div><div class="li-sub">' + (h.clienteNome || '') + '</div></div><div class="li-right"><div class="li-value">' + fmt(h.valor) + '</div><div class="li-date">' + fmtD(h.venc) + '</div></div></div>';
+  }).join('') : '<div class="empty"><div class="empty-icon">✅</div><p>Nenhum pendente</p></div>';
+
+  var dprc = document.getElementById('dash-proc-list');
+  var prc = pr.filter(function(p) { return p.status === 'Ativo'; }).slice(-5).reverse();
+  dprc.innerHTML = prc.length ? prc.map(function(p) {
+    var c = AREA_COLORS[p.area] || 'var(--navy)';
+    var ri = pr.indexOf(p);
+    return '<div class="list-item" onclick="abrirViaDash(' + ri + ')" style="cursor:pointer"><div class="li-dot" style="background:' + c + '"></div><div class="li-info"><div class="li-title">' + (p.clienteNome || 'S/cliente') + '</div><div class="li-sub">' + (p.num || 'S/N') + ' · ' + p.area + '</div></div><div class="li-right"><div class="li-date">' + p.fase + '</div></div></div>';
+  }).join('') : '<div class="empty"><div class="empty-icon">⚖️</div><p>Nenhum processo ativo</p></div>';
+
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function abrirViaDash(i) {
+  document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('processos').classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.nav-tab')[2].classList.add('active');
+  // Garante que lista está visível antes de abrir detalhe
+  document.getElementById('proc-list-view').style.display = '';
+  document.getElementById('proc-detail-view').style.display = 'none';
+  curProc = -1;
+  abrirDetalhe(i);
+}
+
+function refreshAll() {
+  renderClientes(); renderProcessos(); renderHonorarios(); renderAgenda(); renderPrazos(); renderDash();
+}
+
+refreshAll();
+</script>
+</body>
+</html>
